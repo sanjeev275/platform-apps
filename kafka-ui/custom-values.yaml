@@ -1,0 +1,10 @@
+yamlApplicationConfig:
+  kafka:
+    clusters:
+      - name: cp-kafka
+        bootstrapServers: "kafka-cp-kafka:9092"
+        zookeeper: "kafka-cp-zookeeper-headless:2181"
+
+service:
+  type: NodePort
+  nodePort: 30095

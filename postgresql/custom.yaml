@@ -1,0 +1,33 @@
+
+auth:
+  username: jira
+  database: jiradb
+  password: jira@123
+primary:
+  resources:
+    requests:
+      cpu: "500m"
+      memory: "1Gi"
+    limits:
+      cpu: "1"
+      memory: "2Gi"
+
+  livenessProbe:
+    initialDelaySeconds: 60
+    periodSeconds: 10
+    failureThreshold: 10
+
+  readinessProbe:
+    initialDelaySeconds: 60
+    periodSeconds: 10
+    failureThreshold: 10
+
+postgresql:
+  maxConnections: 300
+
+extendedConfiguration: |
+  shared_buffers = 512MB
+  work_mem = 16MB
+  maintenance_work_mem = 128MB
+  effective_cache_size = 1GB
+

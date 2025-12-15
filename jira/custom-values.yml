@@ -1,0 +1,20 @@
+replicaCount: 1
+
+jira:
+  license: ""   # Leave empty for evaluation setup page
+  clustering:
+    enabled: true
+
+database:
+  type: postgres
+  url: jdbc:postgresql://postgres-postgresql.default.svc.cluster.local:5432/jiradb
+  user: jira
+  password: jira123
+
+volumes:
+  sharedHome:
+    persistentVolumeClaim:
+      create: true
+      storageClassName: nfs-client
+      size: 5Gi
+

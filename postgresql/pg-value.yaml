@@ -1,0 +1,13 @@
+global:
+  postgresql:
+    auth:
+      username: temporal
+      password: temporal@123
+      database: temporal
+primary:
+  persistence:
+    enabled: true
+    size: 8Gi
+  initdbScripts:
+    00-create-visibility.sql: |
+      CREATE DATABASE temporal_visibility;

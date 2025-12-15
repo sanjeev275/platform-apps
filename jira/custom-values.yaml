@@ -1,0 +1,12 @@
+replicaCount: 1
+
+persistence:
+  enabled: true
+  storageClass: local-path   # or longhorn, hostpath
+  accessMode: ReadWriteOnce
+  size: 10Gi
+
+jira:
+  clustering:
+    enabled: false
+
